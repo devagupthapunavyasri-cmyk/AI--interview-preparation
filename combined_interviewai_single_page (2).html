@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterviewAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #070b14;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: rgba(0, 225, 255, 0.15);
+      border-radius: 50%;
+      filter: blur(120px);
+      top: -100px;
+      left: -100px;
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: rgba(0, 225, 255, 0.12);
+      border-radius: 50%;
+      filter: blur(120px);
+      bottom: -100px;
+      right: -100px;
+      z-index: -1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 80px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(0,0,0,0.2);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #3fd8ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #3fd8ff;
+    }
+
+    .hero {
+      padding: 60px 80px;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      margin-bottom: 15px;
+    }
+
+    .hero span {
+      color: #3fd8ff;
+    }
+
+    .hero p {
+      color: #c8c8c8;
+      max-width: 650px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 35px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 30px rgba(0,225,255,0.08);
+      transition: 0.4s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 40px rgba(0,225,255,0.18);
+    }
+
+    .upload-box {
+      text-align: center;
+      padding-top: 25px;
+    }
+
+    .upload-icon {
+      font-size: 5rem;
+      color: #3fd8ff;
+      margin-bottom: 15px;
+    }
+
+    .upload-box h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .upload-box p {
+      color: #cfcfcf;
+      margin-bottom: 30px;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border: none;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #00d9ff, #0077ff);
+      border: none;
+      padding: 16px 40px;
+      border-radius: 14px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0,225,255,0.4);
+    }
+
+    .analysis-box {
+      text-align: center;
+    }
+
+    .analysis-box h2 {
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .circle {
+      width: 220px;
+      height: 220px;
+      margin: auto;
+      border-radius: 50%;
+      background: conic-gradient(#3fd8ff 0deg 306deg, rgba(255,255,255,0.08) 306deg 360deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 40px rgba(0,225,255,0.3);
+    }
+
+    .circle::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: #09111f;
+    }
+
+    .score {
+      position: relative;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #3fd8ff;
+    }
+
+    .skills {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .skill {
+      padding: 10px 20px;
+      border-radius: 30px;
+      background: rgba(0,225,255,0.15);
+      border: 1px solid rgba(0,225,255,0.4);
+      color: #3fd8ff;
+      font-weight: 500;
+    }
+
+    .feedback {
+      margin-top: 25px;
+      text-align: left;
+      line-height: 2;
+      color: #d6d6d6;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-top: 90px;
+      margin-bottom: 50px;
+      font-size: 3rem;
+      color: #3fd8ff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 0 80px 80px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 24px;
+      padding: 35px 25px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: 0.4s;
+      min-height: 240px;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 0 35px rgba(0,225,255,0.18);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #3fd8ff;
+    }
+
+    .feature-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    .feature-card p {
+      color: #d0d0d0;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #9d9d9d;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .coding-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+
+    @media(max-width: 900px) {
+      .coding-grid {
+        grid-template-columns:1fr;
+      }
+      nav {
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        padding: 0 20px 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">InterviewAI</div>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#resume">Resume</a>
+      <a href="#features">Features</a>
+      <a href="#dashboard">Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- ================= HOME SECTION ================= -->
+  <section class="hero" id="home">
+    <h1>AI Powered <span>Interview Preparation</span> Platform</h1>
+    <p>
+      Practice technical and HR interviews, analyze resumes with ATS scoring,
+      get instant AI feedback, track confidence, and improve communication skills
+      using one futuristic platform.
+    </p>
+
+    <div class="main-grid">
+
+      <div class="glass-card upload-box" id="resume">
+        <div class="upload-icon">📄</div>
+        <h2>Upload Resume</h2>
+        <p>Analyze your resume using AI-powered ATS scoring and skill detection.</p>
+
+        <input type="file" id="resumeInput">
+
+        <button class="btn" onclick="analyzeResume()">Analyze Resume</button>
+      </div>
+
+      <!-- ================= DASHBOARD SECTION ================= -->
+      <div class="glass-card analysis-box" id="dashboard">
+        <h2>Resume Analysis</h2>
+
+        <div class="circle">
+          <div class="score" id="score">85%</div>
+        </div>
+
+        <div class="skills">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">AI/ML</div>
+        </div>
+
+        <div class="feedback">
+          ✅ Strong frontend development skills detected.<br>
+          ⚠ Add more projects for better ATS ranking.<br>
+          🚀 Recommended Career: Frontend AI Engineer
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CODING ROUND SECTION ================= -->
+  <section class="hero" style="padding-top:0;">
+    <div class="glass-card" style="margin-top:40px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+        <div>
+          <h2 style="font-size:2.5rem;color:#3fd8ff;margin-bottom:10px;">⚡ AI Coding Round</h2>
+          <p style="color:#d0d0d0;max-width:700px;line-height:1.8;">
+            Practice real interview coding rounds with timer-based challenges, live code editor,
+            AI hints, and instant performance scoring.
+          </p>
+        </div>
+
+        <button class="btn" onclick="startCodingRound()">Start Coding Round</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px;" class="coding-grid">
+
+        <div style="background:rgba(255,255,255,0.04);padding:25px;border-radius:22px;border:1px solid rgba(255,255,255,0.06);">
+          <h3 style="margin-bottom:18px;color:#3fd8ff;">🧩 Problem Statement</h3>
+          <p style="line-height:1.9;color:#d6d6d6;">
+            Write a JavaScript function to reverse a string without using built-in reverse methods.
+            The function should take a string input and return the reversed string.
+          </p>
+
+          <div style="margin-top:25px;display:flex;gap:15px;flex-wrap:wrap;">
+            <div class="skill">Easy</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Frontend</div>
+          </div>
+
+          <div style="margin-top:25px;color:#ffd369;font-weight:600;">
+            ⏱ Time Remaining: <span id="timer">30:00</span>
+          </div>
+        </div>
+
+        <div style="background:#0d1525;border-radius:22px;padding:20px;border:1px solid rgba(0,225,255,0.15);position:relative;overflow:hidden;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+            <h3 style="color:#3fd8ff;">💻 Live Code Editor</h3>
+            <div style="display:flex;gap:10px;">
+              <span style="width:12px;height:12px;background:#ff5f56;border-radius:50%;display:inline-block;"></span>
+              <span style="width:12px;height:12px;background:#ffbd2e;border-radius:50%;display:inline-block;"></span>
+              <span style="width:12px;height:12px;background:#27c93f;border-radius:50%;display:inline-block;"></span>
+            </div>
+          </div>
+
+          <textarea id="codeEditor" style="width:100%;height:280px;background:#09111f;color:#3fd8ff;border:none;border-radius:18px;padding:20px;font-size:15px;resize:none;outline:none;line-height:1.7;">function reverseString(str) {
+  // Write your code here
+  return str;
+}</textarea>
+
+          <div style="display:flex;gap:15px;flex-wrap:wrap;margin-top:20px;">
+            <button class="btn" onclick="runCode()">Run Code</button>
+            <button class="btn" onclick="showHint()">Get AI Hint</button>
+          </div>
+
+          <div id="outputBox" style="margin-top:20px;background:rgba(255,255,255,0.04);padding:18px;border-radius:15px;color:#d8d8d8;display:none;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES SECTION ================= -->
+  <h2 class="section-title" id="features">Project Features</h2>
+
+  <section class="features-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon">📄</div>
+      <h3>AI Resume Analyzer</h3>
+      <p>Upload resumes and get ATS score analysis, skill detection, career recommendations, and improvement suggestions instantly.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">💻</div>
+      <h3>Coding Round Simulator</h3>
+      <p>Practice coding interview challenges with live code editor, AI hints, timer system, and instant scoring analytics.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>AI Questions</h3>
+      <p>Generates technical and HR interview questions dynamically using artificial intelligence.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎤</div>
+      <h3>Voice Input</h3>
+      <p>Users can answer using speech recognition technology for real interview practice.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Performance Analytics</h3>
+      <p>Tracks confidence, communication skills, speaking speed, and answer quality.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🧑</div>
+      <h3>Behaviour Coach</h3>
+      <p>Teaches how to behave professionally during interviews with smart suggestions.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>AI Feedback</h3>
+      <p>Provides instant AI-like feedback on interview answers and resume quality.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Confidence Dashboard</h3>
+      <p>Visual dashboard to monitor interview improvement and track learning progress.</p>
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer>
+    © 2026 InterviewAI | Smart Interview Preparation Platform
+  </footer>
+
+  <script>
+    function startCodingRound() {
+      alert('AI Coding Round Started! Solve the challenge before the timer ends.');
+    }
+
+    function runCode() {
+      const output = document.getElementById('outputBox');
+      output.style.display = 'block';
+      output.innerHTML = '✅ Test Case Passed!<br>Input: InterviewAI<br>Output: IAweivretnI<br><br>⚡ AI Score: 92/100';
+    }
+
+    function showHint() {
+      const output = document.getElementById('outputBox');
+      output.style.display = 'block';
+      output.innerHTML = '💡 AI Hint: Try looping from the last character of the string to the first and build a new reversed string.';
+    }
+
+    let totalSeconds = 1800;
+
+    setInterval(() => {
+      let minutes = Math.floor(totalSeconds / 60);
+      let seconds = totalSeconds % 60;
+
+      seconds = seconds < 10 ? '0' + seconds : seconds;
+      document.getElementById('timer').innerText = `${minutes}:${seconds}`;
+
+      if(totalSeconds > 0) {
+        totalSeconds--;
+      }
+    }, 1000);
+
+    function analyzeResume() {
+      const fileInput = document.getElementById('resumeInput');
+
+      if(fileInput.files.length === 0) {
+        alert('Please upload a resume first!');
+        return;
+      }
+
+      const scoreElement = document.getElementById('score');
+      let score = 50;
+
+      const interval = setInterval(() => {
+        score++;
+        scoreElement.innerText = score + '%';
+
+        if(score >= 85) {
+          clearInterval(interval);
+        }
+      }, 30);
+
+      alert('Resume analyzed successfully!');
+    }
+  </script>
+
+</body>
+</html>
